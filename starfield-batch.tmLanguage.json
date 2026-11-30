@@ -4,6 +4,7 @@
   "patterns": [
     { "include": "#comments" },
     { "include": "#strings" },
+    { "include": "#ref-commands" },
     { "include": "#commands" },
     { "include": "#ini-settings" },
     { "include": "#hex-ids" },
@@ -12,7 +13,7 @@
   ],
   "repository": {
     "comments": {
-      "match": ";.*$",
+      "match": "(?:;|^\\s*#).*$",
       "name": "comment.line.semicolon.starfield"
     },
     "strings": {
@@ -28,6 +29,13 @@
           }
         }
       ]
+    },
+    "ref-commands": {
+      "match": "^\\s*((?:0[xX])?[0-9a-fA-F]{6,8}|14)\\.([a-zA-Z_][a-zA-Z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "constant.language.id.starfield" },
+        "2": { "name": "support.function.command.starfield" }
+      }
     },
     "commands": {
       "match": "^\\s*(?:([a-zA-Z_][a-zA-Z0-9_]*)\\.)?([a-zA-Z_][a-zA-Z0-9_]*)\\b",
