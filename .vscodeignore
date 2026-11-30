@@ -1,0 +1,10 @@
+test/**
+.github/**
+.gitignore
+.vscodeignore
+.gitattributes
+**/*.vsix
+node_modules/**
+.vscode-test/**
+out/**
+*.log

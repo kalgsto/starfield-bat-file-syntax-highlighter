@@ -3,13 +3,35 @@
   "publisher": "fearthereaper",
   "displayName": "Starfield Batch Script",
   "description": "Syntax highlighting for Starfield console batch files",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kalgsto/starfield-bat-file-syntax-highlighter.git"
+  },
+  "homepage": "https://github.com/kalgsto/starfield-bat-file-syntax-highlighter#readme",
+  "bugs": {
+    "url": "https://github.com/kalgsto/starfield-bat-file-syntax-highlighter/issues"
+  },
   "engines": {
-    "vscode": "^1.60.0"
+    "vscode": "^1.80.0"
   },
   "categories": [
     "Programming Languages"
   ],
+  "keywords": [
+    "starfield",
+    "batch",
+    "bat",
+    "console",
+    "syntax-highlighting",
+    "modding",
+    "bethesda"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
   "contributes": {
     "languages": [
       {
@@ -18,9 +40,17 @@
           "Starfield Batch",
           "starfield-bat"
         ],
-        "filenamePatterns": [
-          "**/Starfield/*.txt"
+        "extensions": [
+          ".sfbat"
         ],
+        "filenamePatterns": [
+          "**/steamapps/common/Starfield/*.txt",
+          "**/steamapps/common/Starfield/bats/*.txt",
+          "**/Starfield/Content/*.txt",
+          "**/Starfield/bats/*.txt",
+          "**/starfield-bats/*.txt"
+        ],
+        "firstLine": "^\\s*[;#]\\s*(?i:starfield|sfbat|console\\s+batch)",
         "configuration": "./language-configuration.json"
       }
     ],
